@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GUNI DigiPass — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="global-actions.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo">GUNI</div>
+        <div class="brand-text">
+          <div czlass="title">GUNI DigiPass</div>
+          <div class="subtitle">Transportation Portal</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="homepage.html">Home</a>
+        <a href="applypass.html">Apply Pass</a>
+        <a href="verify.html">Verify Pass</a>
+        <a href="digipass.html">Login</a>
+      </nav>
+      <div class="actions">
+        <button class="support">Support</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 32px; margin-bottom: 10px;">Digital Bus Pass</h1>
+        <p style="color: #666; font-size: 16px;">Your official GUNI transportation e-Pass</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;">
+        
+        <!-- LEFT: Digital Pass Card -->
+        <div class="pass-card-professional">
+          <div class="pass-header">
+            <div class="pass-logo">
+              <div style="font-size: 24px; font-weight: bold; color: white;">GUNI</div>
+              <div style="font-size: 11px; color: white;">Ganpat University</div>
+            </div>
+            <div class="pass-year">Bus Pass</div>
+            <div class="pass-badge">ACTIVE</div>
+          </div>
+
+          <div class="pass-content">
+            <div class="student-section">
+              <div class="student-photo">
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">📷</div>
+              </div>
+              <div class="student-info">
+                <div style="font-weight: 600; font-size: 15px;" id="pass-name">Student Name</div>
+                <div style="font-size: 13px; color: hsl(0, 100%, 100%);">Enrollment No</div>
+                <div style="font-size: 12px; font-weight: 500;" id="pass-enrollment">—</div>
+                <div style="font-size: 13px; color: hsl(0, 100%, 100%); margin-top: 5px;">Department</div>
+                <div style="font-size: 12px; font-weight: 500;" id="pass-dept">—</div>
+              </div>
+              <div class="pass-qr" id="pass-qr-code">QR</div>
+            </div>
+
+            <div class="pass-details" style="margin-top: 20px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                  <div style="font-size: 12px; color: hsl(0, 100%, 100%); font-weight: 600;">Pass ID</div>
+                  <div style="font-size: 14px; font-weight: 700; color: #edce05;" id="pass-id-large">BP-2024-012345</div>
+                </div>
+                <div>
+                  <div style="font-size: 12px; color: hsl(0, 100%, 100%); font-weight: 600;">Valid Until</div>
+                  <div style="font-size: 14px; font-weight: 700; color: #edce05;" id="pass-valid-large">30 June 2025</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 15px;">
+                <div style="font-size: 12px; color: hsl(0, 100%, 100%); font-weight: 600;">Route</div>
+                <div style="font-size: 13px; font-weight: 500;" id="pass-route-large">Route: Ahmedabad - Ganpat University</div>
+              </div>
+            </div>
+
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 12px;">
+              <div>
+                <div style="color: hsl(0, 100%, 100%);">Issue Date</div>
+                <div style="font-weight: 600;" id="pass-issue-large">01 July 2024</div>
+              </div>
+              <div>
+                <div style="color: hsl(0, 100%, 100%);">Authorized by GUNI Transport Dept</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+            <button class="btn-download" style="background: #1f4b93; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">
+              ⬇ Download Pass
+            </button>
+            <button class="btn-share" style="background: #17a2b8; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600;">
+              ↗ Share Pass
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Pass Information & Actions -->
+        <div>
+          <!-- Pass Information -->
+          <div class="card" style="margin-bottom: 20px; padding: 20px;">
+            <h4 style="margin-bottom: 15px; font-size: 16px; color: #1f4b93;">Pass Information</h4>
+            <div style="space-y: 15px;">
+              <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 18px; margin-right: 10px;">👤</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Student Name</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-name">Rahul Sharma</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 18px; margin-right: 10px;">🔢</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Enrollment Number</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-enrollment">21012345</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 18px; margin-right: 10px;">🚌</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Route Details</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-route">Route 1: Ahmedabad - GUNI</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 18px; margin-right: 10px;">📅</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Validity Period</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-valid">01 Jul 2024 - 30 Jun 2025</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 18px; margin-right: 10px;">☎️</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Contact Number</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-mobile">+91 98765 43210</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center;">
+                <span style="font-size: 18px; margin-right: 10px;">✉️</span>
+                <div>
+                  <div style="font-size: 12px; color: #888;">Email Address</div>
+                  <div style="font-weight: 600; font-size: 14px;" id="info-email">student@ganpatuniversity.ac.in</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- How to Use -->
+          <div class="card" style="margin-bottom: 20px; padding: 20px;">
+            <h4 style="margin-bottom: 15px; font-size: 16px; color: #1f4b93;">How to Use</h4>
+            <ol style="margin-left: 20px; font-size: 13px; line-height: 1.8; color: #333;">
+              <li>Show this pass to the bus driver while boarding</li>
+              <li>Driver will scan the QR code for verification</li>
+              <li>Always carry your student ID card for identification</li>
+              <li>Download and save the pass for offline access</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="cols">
+        <div class="col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li>About GUNI</li>
+            <li>Admission</li>
+            <li>Academics</li>
+            <li>Transportation</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Life @ Campus</h4>
+          <ul>
+            <li>Hostel</li>
+            <li>Library</li>
+            <li>Sports</li>
+            <li>Cafeteria</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Spotlight</h4>
+          <ul>
+            <li>Events</li>
+            <li>News</li>
+            <li>Placements</li>
+            <li>Research</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Contact Us</h4>
+          <p>Ganpat Vidyanagar, Mehsana-Gozaria Highway, Mehsana, Gujarat 384012</p>
+          <p>+91 2763 235100</p>
+          <p>info@ganpatuniversity.ac.in</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2026 Ganpat University. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="dashboard.js"></script>
+  <script src="global-actions.js"></script>
+</body>
+</html>

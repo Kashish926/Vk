@@ -1,0 +1,183 @@
+:root{
+  --bg:#f2f6fa;
+  --card:#ffffff;
+  --primary:#1f4b93;
+  --muted:#9aa3b2;
+  --footer:#0f2630;
+  --accent:#f7c948;
+  --green:#177a6f;
+  --radius:10px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#f5f7fa,#f2f6fa 60%);color:#232a33;font-size:15px}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--footer);color:#fff;padding:12px 0}
+.topbar-inner{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--footer);display:flex;align-items:center;justify-content:center;font-weight:700}
+.nav{display:flex;gap:18px;align-items:center}
+.nav a{color:#e9f2fb;text-decoration:none;font-size:14px}
+.actions{display:flex;gap:8px}
+.main{padding:28px 0 60px}
+.dashboard-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+.welcome{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(27,40,61,0.06);background:#fff;margin-bottom:16px}
+.welcome-left h2{margin:0;color:var(--primary)}
+.welcome-sub{color:#6f7b88;margin-top:6px}
+
+/* Professional Pass Card */
+.pass-card-professional {
+  background: linear-gradient(135deg, #0d3b7e 0%, #1a5ba8 50%, #1a8a8f 100%);
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+.pass-header {
+  background: rgba(0, 0, 0, 0.15);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pass-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pass-year {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pass-badge {
+  background: #f9a825;
+  color: #1a5ba8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.pass-content {
+  padding: 20px;
+}
+
+.student-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.student-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.student-info {
+  flex: 1;
+  font-size: 13px;
+}
+
+.pass-qr {
+  width: 100px;
+  height: 100px;
+  border: 3px solid white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pass-details {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.quick-action-btn {
+  transition: all 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  background: #e0e0e0 !important;
+  transform: translateX(4px);
+}
+
+/* left column */
+.left-col{display:block}
+.pass-card{padding:18px;border-radius:10px}
+.pass-top{display:flex;justify-content:space-between;align-items:center;color:#fff;background:linear-gradient(90deg,#174b90,#276aa4);padding:16px;border-radius:8px 8px 0 0}
+.pass-top h4{margin:0}
+.pill{padding:6px 10px;border-radius:18px;font-size:13px}
+.pill.active{background:#2aa87a;color:#fff}
+
+/* pass meta rows */
+.pass-meta{display:flex;justify-content:space-between;padding:14px 6px;border-bottom:1px solid rgba(0,0,0,0.04);background:#fff}
+.meta-label{font-size:13px;color:#d9e6f7}
+.meta-value{font-weight:600;color:#fff}
+
+/* QR area */
+.qr-area{display:flex;justify-content:center;padding:22px;background:#fff}
+.qr-placeholder{width:180px;height:180px;border:4px solid #2e4f93;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#2e4f93;font-weight:700;font-size:28px;background:#fff}
+
+/* footer / info */
+.pass-footer{display:flex;justify-content:space-between;padding:18px 6px;background:#fff;border-top:1px solid rgba(0,0,0,0.04)}
+.pass-actions{display:flex;gap:12px;padding-top:12px}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.ghost{background:#fff;border:1px solid rgba(0,0,0,0.06)}
+
+/* right column */
+.right-col{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(27,40,61,0.06)}
+.timeline-list{list-style:none;padding:0;margin:8px 0}
+.timeline-list li{display:flex;gap:12px;padding:12px 6px;border-radius:8px;align-items:flex-start}
+.timeline-dot{width:32px;height:32px;border-radius:50%;background:#2aa87a;color:#fff;display:flex;align-items:center;justify-content:center}
+.timeline-text{flex:1}
+.timeline-text .title{font-weight:700}
+.timeline-text .date{font-size:13px;color:#7b8590;margin-top:6px}
+
+/* notifications */
+.notifications-list .note{background:#f4f7fb;padding:12px;border-radius:8px;margin-bottom:8px}
+.notifications-list .note .small{font-size:13px;color:#6f7b88;margin-top:8px}
+
+/* quick actions list */
+.quick-list{display:flex;flex-direction:column;gap:8px}
+.quick-item{background:#f4f7fb;border:none;padding:12px;border-radius:8px;text-align:left;cursor:pointer}
+
+/* footer */
+.footer{background:var(--footer);color:#cbdbe7;padding:36px 0 14px;margin-top:28px}
+.footer-inner{display:flex;flex-direction:column;gap:18px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.col h4{color:var(--accent);margin-bottom:8px;font-size:15px}
+.footer-bottom{text-align:center;color:#9fb0bf;padding-top:12px;border-top:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+/* responsive */
+@media (max-width:1000px){
+  .dashboard-grid{grid-template-columns:1fr}
+  .right-col{order:2}
+  .left-col{order:1}
+}
